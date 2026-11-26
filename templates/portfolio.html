@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">{{ section.title }}</h1>
+  {% if section.content %}
+    <div class="prose page-intro">
+      {{ section.content | safe }}
+    </div>
+  {% endif %}
+</header>
+
+<section class="timeline" aria-label="Project timeline">
+  {% for project in section.pages %}
+    <article class="timeline-item" id="{{ project.slug }}">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <div class="timeline-card-header">
+          <span class="timeline-date">
+            {% if project.extra.date_display %}
+              {{ project.extra.date_display }}
+            {% elif project.date %}
+              {{ project.date | date(format="%b %Y") }}
+            {% endif %}
+          </span>
+
+          {% if project.extra.repo_url or project.extra.live_url %}
+            <div class="timeline-links">
+              {% if project.extra.repo_url %}
+                <a class="timeline-ext-link" href="{{ project.extra.repo_url | safe }}" target="_blank" rel="noopener">
+                  Source <span aria-hidden="true">↗</span>
+                </a>
+              {% endif %}
+              {% if project.extra.live_url %}
+                <a class="timeline-ext-link" href="{{ project.extra.live_url | safe }}" target="_blank" rel="noopener">
+                  Live <span aria-hidden="true">↗</span>
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+
+        <h2 class="timeline-title">{{ project.title }}</h2>
+
+        {% if project.extra.image %}
+          {% if project.extra.image is starting_with(pat="http") %}
+            {% set img_src = project.extra.image %}
+          {% elif project.extra.image is starting_with(pat="/") %}
+            {% set img_src = get_url(path=project.extra.image, trailing_slash=false) %}
+          {% else %}
+            {% set img_src = project.permalink ~ project.extra.image %}
+          {% endif %}
+          <figure class="timeline-figure">
+            <img
+              src="{{ img_src | safe }}"
+              alt="{{ project.extra.image_alt | default(value=project.title) }}"
+              loading="lazy"
+            />
+          </figure>
+        {% endif %}
+
+        <div class="timeline-body prose">
+          {{ project.content | safe }}
+        </div>
+
+        {% if project.extra.tags %}
+          <ul class="tag-list" aria-label="Technologies used">
+            {% for tag in project.extra.tags %}
+              <li class="tag-pill">{{ tag }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </article>
+  {% else %}
+    <p class="empty-state">No portfolio projects yet.</p>
+  {% endfor %}
+</section>
+{% endblock content %}

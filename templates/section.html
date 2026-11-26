@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">{{ section.title }}</h1>
+  {% if section.content %}
+    <div class="prose page-intro">
+      {{ section.content | safe }}
+    </div>
+  {% endif %}
+</header>
+
+{% if section.pages | length > 0 %}
+  <section class="post-list">
+    {% for item in section.pages %}
+      <article class="post-card">
+        {% if item.date %}
+          <div class="post-meta">
+            <time datetime="{{ item.date }}">{{ item.date | date(format="%B %e, %Y") }}</time>
+          </div>
+        {% endif %}
+        <h2 class="post-card-title">
+          <a href="{{ item.permalink | safe }}">{{ item.title }}</a>
+        </h2>
+        {% if item.description %}
+          <p class="post-summary">{{ item.description }}</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </section>
+{% endif %}
+{% endblock content %}

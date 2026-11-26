@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="blog-post">
+  <header class="post-header">
+    <a class="back-link" href="{{ get_url(path='/blog/') | safe }}">← Back to Blog</a>
+    <h1 class="page-title">{{ page.title }}</h1>
+    <div class="post-meta">
+      {% if page.date %}
+        <time datetime="{{ page.date }}">{{ page.date | date(format="%B %e, %Y") }}</time>
+      {% endif %}
+      {% if page.updated %}
+        <span class="meta-sep">·</span>
+        <span>Updated <time datetime="{{ page.updated }}">{{ page.updated | date(format="%b %e, %Y") }}</time></span>
+      {% endif %}
+      <span class="meta-sep">·</span>
+      <span>{{ page.reading_time }} min read</span>
+    </div>
+
+    {% if page.taxonomies.tags %}
+      <ul class="tag-list post-header-tags">
+        {% for tag in page.taxonomies.tags %}
+          <li>
+            <a class="tag-pill tag-link" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">#{{ tag }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </header>
+
+  <div class="prose post-content">
+    {{ page.content | safe }}
+  </div>
+</article>
+{% endblock content %}

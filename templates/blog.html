@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+  <div class="page-header-top">
+    <h1 class="page-title">{{ section.title }}</h1>
+    <div class="page-header-actions">
+      <a class="subtle-action-link" href="{{ get_url(path='/tags/') | safe }}">Browse tags</a>
+      {% if config.generate_feeds %}
+        <a class="subtle-action-link" href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}">RSS / Atom</a>
+      {% endif %}
+    </div>
+  </div>
+  {% if section.content %}
+    <div class="prose page-intro">
+      {{ section.content | safe }}
+    </div>
+  {% endif %}
+</header>
+
+<section class="post-list">
+  {% for post in section.pages %}
+    <article class="post-card">
+      <div class="post-meta">
+        <time datetime="{{ post.date }}">{{ post.date | date(format="%B %e, %Y") }}</time>
+        <span class="meta-sep">·</span>
+        <span>{{ post.reading_time }} min read</span>
+      </div>
+      <h2 class="post-card-title">
+        <a href="{{ post.permalink | safe }}">{{ post.title }}</a>
+      </h2>
+      {% if post.description %}
+        <p class="post-summary">{{ post.description }}</p>
+      {% endif %}
+      {% if post.taxonomies.tags %}
+        <ul class="tag-list">
+          {% for tag in post.taxonomies.tags %}
+            <li>
+              <a class="tag-pill tag-link" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">#{{ tag }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </article>
+  {% else %}
+    <p class="empty-state">No blog posts yet.</p>
+  {% endfor %}
+</section>
+{% endblock content %}

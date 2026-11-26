@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="{{ lang | default(value=config.default_language) }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{% if page is defined and page.title %}{{ page.title }} · {{ config.title }}{% elif section is defined and section.title and current_path != "/" %}{{ section.title }} · {{ config.title }}{% else %}{{ config.title }}{% endif %}{% endblock title %}</title>
+  <meta name="description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}" />
+
+  {% if config.generate_feeds %}
+    <link rel="alternate" type="application/atom+xml" title="{{ config.title }} · Atom Feed" href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}" />
+    <link rel="alternate" type="application/rss+xml" title="{{ config.title }} · RSS Feed" href="{{ get_url(path='rss.xml', trailing_slash=false) | safe }}" />
+  {% endif %}
+
+  <link rel="stylesheet" href="{{ get_url(path='css/style.css', trailing_slash=false) | safe }}" />
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = stored ? stored : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-brand" href="{{ get_url(path='/') | safe }}">
+          <span class="brand-name">{{ config.title }}</span>
+        </a>
+
+        <div class="header-controls">
+          <nav class="site-nav" aria-label="Primary navigation">
+            {% for item in config.extra.nav %}
+              {% set item_path = item.path %}
+              {% set is_active = false %}
+              {% if current_path is defined %}
+                {% if item_path == "/" and current_path == "/" %}
+                  {% set is_active = true %}
+                {% elif item_path != "/" and (current_path == item_path or current_path is starting_with(pat=item_path)) %}
+                  {% set is_active = true %}
+                {% endif %}
+              {% endif %}
+              <a
+                href="{{ get_url(path=item.path) | safe }}"
+                class="nav-link{% if is_active %} is-active{% endif %}"
+                {% if is_active %}aria-current="page"{% endif %}
+              >{{ item.name }}</a>
+            {% endfor %}
+          </nav>
+
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle color theme"
+            title="Toggle light/dark theme"
+          >
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <div class="container">
+        {% block content %}{% endblock content %}
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          &copy; {{ now() | date(format="%Y") }} {{ config.extra.author | default(value=config.title) }}
+        </p>
+        <div class="footer-links">
+          {% if config.extra.social_links %}
+            {% for link in config.extra.social_links %}
+              <a href="{{ link.url | safe }}" rel="me noopener" target="_blank">{{ link.name }}</a>
+            {% endfor %}
+          {% endif %}
+          {% if config.generate_feeds %}
+            <a href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}">RSS / Atom</a>
+          {% endif %}
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        var next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("theme", next);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

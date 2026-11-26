@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Tags · {{ config.title }}{% endblock title %}
+
+{% block content %}
+<header class="page-header">
+  <a class="back-link" href="{{ get_url(path='/blog/') | safe }}">← Back to Blog</a>
+  <h1 class="page-title">Tags</h1>
+  <p class="page-subtitle">Browse posts by topic.</p>
+</header>
+
+<ul class="taxonomy-cloud">
+  {% for term in terms %}
+    <li>
+      <a class="taxonomy-pill" href="{{ term.permalink | safe }}">
+        <span class="taxonomy-name">#{{ term.name }}</span>
+        <span class="taxonomy-count">{{ term.pages | length }}</span>
+      </a>
+    </li>
+  {% else %}
+    <p class="empty-state">No tags found.</p>
+  {% endfor %}
+</ul>
+{% endblock content %}

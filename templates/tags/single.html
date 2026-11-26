@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}#{{ term.name }} · {{ config.title }}{% endblock title %}
+
+{% block content %}
+<header class="page-header">
+  <a class="back-link" href="{{ get_url(path='/tags/') | safe }}">← All tags</a>
+  <h1 class="page-title">#{{ term.name }}</h1>
+  <p class="page-subtitle">{{ term.pages | length }} post{% if term.pages | length != 1 %}s{% endif %} tagged with "{{ term.name }}"</p>
+</header>
+
+<section class="post-list">
+  {% for post in term.pages %}
+    <article class="post-card">
+      <div class="post-meta">
+        <time datetime="{{ post.date }}">{{ post.date | date(format="%B %e, %Y") }}</time>
+        <span class="meta-sep">·</span>
+        <span>{{ post.reading_time }} min read</span>
+      </div>
+      <h2 class="post-card-title">
+        <a href="{{ post.permalink | safe }}">{{ post.title }}</a>
+      </h2>
+      {% if post.description %}
+        <p class="post-summary">{{ post.description }}</p>
+      {% endif %}
+    </article>
+  {% endfor %}
+</section>
+{% endblock content %}

@@ -1,0 +1,39 @@
+# `zola serve` overrides `base_url` locally. GitHub Actions passes the live Pages URL via `--base-url`.
+base_url = "https://example.com"
+
+title = "Josh Jones"
+description = "Projects, notes, and thoughts on building software."
+default_language = "en"
+
+compile_sass = false
+build_search_index = false
+
+generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
+
+taxonomies = [
+  { name = "tags", feed = true },
+]
+
+[markdown]
+smart_punctuation = false
+
+[markdown.highlighting]
+theme = "catppuccin-mocha"
+
+[extra]
+author = "Josh Jones"
+tagline = "Software Developer"
+
+nav = [
+  { name = "About", path = "/" },
+  { name = "Portfolio", path = "/portfolio/" },
+  { name = "Blog", path = "/blog/" },
+]
+
+social_links = [
+  { name = "GitHub", url = "https://github.com/example" },
+  { name = "LinkedIn", url = "https://www.linkedin.com/in/example" },
+  { name = "Mastodon", url = "https://fosstodon.org/@example" },
+  { name = "Email", url = "mailto:hello@example.com" },
+]
