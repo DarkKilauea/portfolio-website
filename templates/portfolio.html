@@ -42,7 +42,18 @@
 
         <h2 class="timeline-title">{{ project.title }}</h2>
 
-        {% if project.extra.image %}
+        {% if project.extra.video %}
+          <figure class="timeline-figure timeline-video">
+            <a class="video-facade" href="https://youtu.be/{{ project.extra.video }}" data-video="{{ project.extra.video }}" data-title="{{ project.title }}" aria-label="Play video: {{ project.title }}">
+              <img
+                src="https://img.youtube.com/vi/{{ project.extra.video }}/hqdefault.jpg"
+                alt="{{ project.extra.image_alt | default(value=project.title) }}"
+                loading="lazy"
+              />
+              <span class="video-play" aria-hidden="true">▶</span>
+            </a>
+          </figure>
+        {% elif project.extra.image %}
           {% if project.extra.image is starting_with(pat="http") %}
             {% set img_src = project.extra.image %}
           {% elif project.extra.image is starting_with(pat="/") %}
@@ -76,4 +87,22 @@
     <p class="empty-state">No portfolio projects yet.</p>
   {% endfor %}
 </section>
+
+<script>
+  (function () {
+    var facades = document.querySelectorAll(".video-facade");
+    for (var i = 0; i < facades.length; i++) {
+      facades[i].addEventListener("click", function (e) {
+        e.preventDefault();
+        var frame = document.createElement("iframe");
+        frame.src = "https://www.youtube-nocookie.com/embed/" + this.getAttribute("data-video") + "?autoplay=1";
+        frame.title = this.getAttribute("data-title") || "Video";
+        frame.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+        frame.setAttribute("allowfullscreen", "");
+        frame.setAttribute("frameborder", "0");
+        this.parentNode.replaceChild(frame, this);
+      });
+    }
+  })();
+</script>
 {% endblock content %}

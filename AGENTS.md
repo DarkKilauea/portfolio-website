@@ -21,7 +21,7 @@ Run `zola check && zola build` after you change any template, config file, or fr
   - `content/_index.md` renders the **About / Home (`/`)** page via `templates/index.html`. That template also lists the three newest posts from `blog/_index.md`.
   - `content/portfolio/` renders the **Portfolio timeline (`/portfolio/`)** inline via `templates/portfolio.html`.
     - Projects can be single files (`content/portfolio/<slug>.md`) or page bundles (`content/portfolio/<slug>/index.md` with co-located images).
-    - Zola sorts projects newest-first by `date`. Put custom fields under `extra:` (`date_display`, `image`, `image_alt`, `tags`, `repo_url`, `live_url`).
+    - Zola sorts projects newest-first by `date`. Put custom fields under `extra:` (`date_display`, `image`, `image_alt`, `video`, `tags`, `repo_url`, `live_url`). The `video` field takes a YouTube video ID, such as `-brLc8uUeQk`, and renders a click-to-play preview in place of `image`.
   - `content/blog/` renders the **Blog (`/blog/` and `/blog/<slug>/`)** via `templates/blog.html` and `templates/blog-page.html`.
     - Posts use YAML frontmatter (`---`) with `title`, `date`, optional `updated`, `description`, and `taxonomies.tags`.
   - **Adding a section**: Create `content/<section>/_index.md` and add a link to `extra.nav` in `zola.toml`. `templates/section.html` and `templates/page.html` provide default layouts unless `_index.md` sets a custom `template`.
