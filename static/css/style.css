@@ -373,8 +373,10 @@ body {
 }
 
 .timeline-figure {
-  margin: 0.85rem 0 1rem;
-  overflow: hidden;
+  float: right;
+  width: 45%;
+  max-width: 300px;
+  margin: 0.35rem 0 1rem 1.5rem;
   border: 1px solid var(--border);
   background-color: var(--bg-subtle);
 }
@@ -383,8 +385,6 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 340px;
-  object-fit: cover;
 }
 
 .timeline-body {
@@ -398,6 +398,10 @@ body {
 
 .timeline-body > :last-child {
   margin-bottom: 0;
+}
+
+.timeline-card > .tag-list {
+  clear: both;
 }
 
 .post-list {
@@ -684,5 +688,12 @@ body {
 
   .timeline-marker {
     left: -1.35rem;
+  }
+
+  .timeline-figure {
+    float: none;
+    width: 100%;
+    max-width: none;
+    margin: 0.85rem 0 1rem;
   }
 }

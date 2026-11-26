@@ -3,6 +3,8 @@ title: "Environment Volume Add-on for Godot"
 date: 2022-04-15
 extra:
   date_display: "2022 - 2024"
+  image: "environment_volume_editor.png"
+  image_alt: "EnvironmentVolume node with its highlighted bounds shown in the Godot editor"
   tags: ["GDScript", "Godot", "Add-on"]
   repo_url: "https://github.com/DarkKilauea/godot-environment-volume"
   live_url: "https://godotengine.org/asset-library/asset/1311"

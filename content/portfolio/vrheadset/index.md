@@ -3,6 +3,8 @@ title: "VRHeadset: 3D-Printed Phone VR Headset"
 date: 2016-07-23
 extra:
   date_display: "2016"
+  image: "vrheadset_mobile.png"
+  image_alt: "OpenSCAD render of the VRHeadset_Mobile phone headset design"
   tags: ["OpenSCAD", "3D Printing", "CAD"]
   repo_url: "https://github.com/DarkKilauea/VRHeadset"
 ---
