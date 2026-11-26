@@ -9,17 +9,6 @@
   <div class="prose about-content">
     {{ section.content | safe }}
   </div>
-
-  {% if config.extra.social_links %}
-    <div class="social-links" aria-label="Social media and contact links">
-      {% for link in config.extra.social_links %}
-        <a class="social-pill" href="{{ link.url | safe }}" rel="me noopener" target="_blank">
-          <span>{{ link.name }}</span>
-          <span class="arrow-icon" aria-hidden="true">↗</span>
-        </a>
-      {% endfor %}
-    </div>
-  {% endif %}
 </section>
 
 {% set blog = get_section(path="blog/_index.md") %}
