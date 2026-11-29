@@ -4,7 +4,6 @@ date: 2018-12-25
 extra:
   date_display: "2018 - 2019"
   tags: ["C#", "Blazor", "Simulation"]
-  repo_url: "https://bitbucket.org/dark_kilauea/regsimulator"
 ---
 
 RegSimulator predicts how a registration queue behaves before the line forms on the convention floor. It models attendees arriving over time and moving through a route of stages, so staff can see where a process backs up.

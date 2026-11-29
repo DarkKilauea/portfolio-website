@@ -8,13 +8,10 @@ Run `zola check && zola build` after you move files in.
 
 | File | Open question |
 | --- | --- |
-| `icore-tto.md` | End year is inferred from dependency versions. Confirm the real span. |
 | `scratchpost.md` | The local checkout has no source files, so the description rests on the Subversion tree layout. |
 | `granite.md` | Only the integer type and its tests survive locally. Confirm nothing larger existed. |
 | `milton.md` | The repository holds a README and an architecture diagram only. |
 | `guaren-rts-design.md` | Design documents plus an engine skeleton, not a finished game. |
-| `atlanotes.md` | Shared code base. The entry names the collaboration and scopes your work. |
-| `caudio.md` | Uses the upstream repository URL, since you co-authored rather than owned it. |
 
 ## Links to verify
 
@@ -22,7 +19,6 @@ An HTTP check from the machine that wrote these drafts returned 404 for every Gi
 
 The Bitbucket remotes may be private or gone. Check each before publishing:
 
-- `https://bitbucket.org/dark_kilauea/regsimulator`
 - `https://bitbucket.org/dark_kilauea/synchronization`
 - `https://bitbucket.org/dark_kilauea/radiantflux`
 - `https://bitbucket.org/dark_kilauea/rawdatasavemanager`
