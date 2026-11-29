@@ -4,6 +4,7 @@ date: 2025-06-02
 extra:
   date_display: "2025 - Present"
   tags: [".NET", "React", "Mapbox", "Security"]
+  live_url: "https://atlanotes.com/"
 ---
 
 Atlanotes is a geo-social platform for documenting real-world places. A note pins itself to a location and carries a date that can sit years in the past or years in the future, so a closed restaurant and a planned event share one map. People discuss each note, and profile pages show a scrollable history of the places you have marked. The app runs on .NET 10, React Router v7, and Mapbox GL JS as a hybrid SPA/MPA. I share the code base with the project's lead author.
