@@ -10,12 +10,12 @@ extra:
   live_url: "https://youtu.be/-brLc8uUeQk"
 ---
 
-This project adds five particle affectors to the Irrlicht Graphics Engine as a source patch against version 1.4.1.
+This project added five particle affectors to the Irrlicht Graphics Engine as a source patch against version 1.4.1.
 
-- Collision Response makes particles bounce off scene geometry.
-- Color Morph fades particle colors over time.
-- Random Direction perturbs particle paths.
-- Scale resizes particles over their lifetime.
-- Spline pushes particles along a defined path.
+- Collision Response made particles bounce off scene geometry.
+- Color Morph faded particle colors over time.
+- Random Direction perturbed particle paths.
+- Scale resized particles over their lifetime.
+- Spline pushed particles along a defined path.
 
 The [demo video](https://youtu.be/-brLc8uUeQk) shows each affector in action.
