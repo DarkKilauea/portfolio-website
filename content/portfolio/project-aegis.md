@@ -6,4 +6,4 @@ extra:
   tags: ["GDScript", "Godot", "Game Development"]
 ---
 
-Project Aegis is a top-down RPG built with Godot. Development ran from 2019 to 2023 and covered gameplay systems, game content, and the custom tools needed to build the world.
+Project Aegis was a top-down RPG built with Godot. Development ran from 2019 to 2023 and covered gameplay systems, game content, and the custom tools needed to build the world.

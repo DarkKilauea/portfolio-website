@@ -6,8 +6,8 @@ extra:
   tags: ["C#", "Blazor", "Simulation"]
 ---
 
-RegSimulator predicts how a registration queue behaves before the line forms on the convention floor. It models attendees arriving over time and moving through a route of stages, so staff can see where a process backs up.
+RegSimulator predicted how a registration queue would behave before the line formed on the convention floor. It modeled attendees arriving over time and moving through a route of stages, so staff could see where a process backed up.
 
-- Simulates a configurable number of attendees against a route tree of stages, with queuing behavior at each stage.
-- Reports when every attendee has finished and how long the process took.
-- Shares one core library between a console front end and a Blazor web front end.
+- Simulated a configurable number of attendees against a route tree of stages, with queuing behavior at each stage.
+- Reported when every attendee had finished and how long the process took.
+- Shared one core library between a console front end and a Blazor web front end.

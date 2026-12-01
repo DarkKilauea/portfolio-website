@@ -7,6 +7,6 @@ extra:
   repo_url: "https://github.com/DarkKilauea/SnepOS"
 ---
 
-SnepOS is a hobby operating system written from scratch to learn what happens below the application layer.
+SnepOS was a hobby operating system written from scratch to learn what happens below the application layer.
 
-The kernel boots through Multiboot, draws text to the VGA text-mode display, and begins a custom C standard library so the OS depends on nothing preexisting.
+The kernel booted through Multiboot, drew text to the VGA text-mode display, and began a custom C standard library so the OS depended on nothing preexisting.

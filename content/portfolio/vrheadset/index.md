@@ -9,4 +9,4 @@ extra:
   repo_url: "https://github.com/DarkKilauea/VRHeadset"
 ---
 
-VRHeadset turns a smartphone into a virtual reality display you wear on your head. The designs are parametric OpenSCAD models, so you tune the dimensions to your phone size and print the parts on a consumer 3D printer.
+VRHeadset turned a smartphone into a virtual reality display you could wear on your head. The designs were parametric OpenSCAD models, so you could tune the dimensions to your phone size and print the parts on a consumer 3D printer.
