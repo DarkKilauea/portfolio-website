@@ -19,7 +19,7 @@ taxonomies = [
 smart_punctuation = false
 
 [markdown.highlighting]
-theme = "catppuccin-mocha"
+theme = "everforest-dark"
 
 [extra]
 author = "Josh Jones"
@@ -37,5 +37,4 @@ social_links = [
   { name = "X", url = "https://x.com/Dark_Kilauea" },
   { name = "Mastodon", url = "https://mastodon.social/@dark_kilauea" },
   { name = "YouTube", url = "https://www.youtube.com/@DarkKilauea" },
-  { name = "Email", url = "mailto:kilauea.jones@gmail.com" },
 ]

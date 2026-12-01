@@ -9,6 +9,19 @@
   <div class="prose about-content">
     {{ section.content | safe }}
   </div>
+
+  {% if config.extra.social_links %}
+  <ul class="contact-list">
+    {% for link in config.extra.social_links %}
+      {% set display_url = link.url | replace(from="https://", to="") | replace(from="http://", to="") | replace(from="mailto:", to="") %}
+      <li class="contact-row">
+        <span class="contact-name">{{ link.name }}</span>
+        <span class="contact-arrow">→</span>
+        <a class="contact-url" href="{{ link.url | safe }}" rel="me noopener" target="_blank">{{ display_url }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
 </section>
 
 {% set blog = get_section(path="blog/_index.md") %}
