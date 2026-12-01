@@ -12,7 +12,6 @@ Run `zola check && zola build` after you move files in.
 
 ## Date corrections for published entries
 
-- `content/projects/irrlicht-particle-affectors.md` says 2015. The patch set in `D:\Development\irrlicht-modified` is titled "Beta 2" for Irrlicht 1.4.1 and carries a 2008 copyright.
 - `content/projects/into-the-heavens.md` lists Java, game development, and compilers. The local tree also has an Android target and an `ITHScript.udl` interface definition.
 
 ## Scanned but not drafted
