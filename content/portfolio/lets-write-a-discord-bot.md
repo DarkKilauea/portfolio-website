@@ -7,6 +7,6 @@ extra:
   repo_url: "https://github.com/DarkKilauea/LetsWriteADiscordBot"
 ---
 
-"Let's Write a Discord Bot" was a hands-on conference talk that walked the audience from an empty C# project to a working Discord bot. Attendees built command handling and voice-based music playback on .NET Core during the session.
+"Let's Write a Discord Bot" was a hands-on conference talk that walked the audience from an empty C# project to a working Discord bot. Attendees built command handling and learned how to play music over voice chat on .NET Core during the session.
 
 I presented the talk at Iowa Code Camp and Twin Cities Code Camp.
