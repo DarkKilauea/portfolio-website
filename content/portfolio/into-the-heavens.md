@@ -7,11 +7,11 @@ extra:
   repo_url: "https://github.com/DarkKilauea/intotheheavens"
 ---
 
-Into the Heavens is a text adventure engine designed around player-made campaigns. A friend and I built it so anyone could write and share their own stories.
+Into the Heavens was a text adventure game engine. I built it for a game a friend had in mind.
 
-The engine includes:
+The engine included:
 
 - A custom scripting language with its own interpreter and compiler.
-- A save system that persists the state of every running script and restores it on load.
-- A command system where scripts register the commands players can type.
+- A save system that persisted the state of every running script and restored it on load.
+- A command system where scripts registered the commands players could type.
 - Audio playback for .wav and .ogg files triggered from scripts.
