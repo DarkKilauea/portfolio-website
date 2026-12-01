@@ -6,10 +6,11 @@ extra:
   tags: ["C++", "Game Development", "Networking", "Graphics"]
 ---
 
-ICore is the engine and server cluster behind TTO, an online game project. The design splits the world across separate programs that talk to each other over a defined message protocol, so one process never has to own the whole game.
+ICore was the engine and server cluster for TTO, an ambitious MMORPG project. The goal was a large world that stayed editable while players were inside it. That let the team stage live events and change the world without stopping the game.
 
-- Ships six programs: GameClient, Editor, DataServer, LoginServer, RegionServer, and WorldServer.
-- Defines the packet formats between them in a shared MessageProtocols module.
-- Renders through Horde3D and keeps renderer, physics, audio, entity, GUI, networking, AI, and editor modules separate inside the client.
-- Carries written specifications for a virtual file system and a generic lit shader.
-- Keeps research notes on deferred rendering and real-time grass rendering alongside the code.
+- The World Server took player requests and sent each one to the region server that owned that part of the world.
+- Region Servers ran the game logic and physics for a cell or a group of cells. The design split the world by geography and assigned regions dynamically to a pool of region servers.
+- The Data Server streamed assets to the client on demand. The client kept no full local copy, and new assets could arrive during play.
+- The Login Server handled user authentication.
+- The Game Client rendered the world through Horde3D, predicted local physics, gathered input, and sent player actions to the servers. It folded server updates into its own local copy of the game state.
+- The Editor let the team view the live game state and edit terrain or place objects while players were online.
