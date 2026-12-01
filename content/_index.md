@@ -2,7 +2,7 @@
 title: "Hi, I'm Josh."
 ---
 
-I build reliable backend systems, developer tools, and clean web applications.
+I'm a software developer with over two decades of experience building game engines, developer tools, apps, and other hobby projects.
 
 This site collects my work and writing in two sections:
 
