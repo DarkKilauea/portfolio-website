@@ -11,5 +11,5 @@ extra:
 
 The NavigationLink node lets AI characters follow routes that leave the navigation mesh surface, such as ladders, jump points, teleporters, and crawl spaces. Pathfinding considers these links, while the game decides how to animate the traversal. The node shipped in Godot 4.3 in August 2024.
 
-- Added the 2D and 3D nodes, the navigation server backends, the editor plugins, and the debug visualizations.
+- Added the 2D and 3D nodes, link support in the navigation server backends, the editor plugins, and the debug visualizations.
 - Followed up with gizmo fixes, owner assignment for editor plugins, path query changes, and API consistency work across the navigation classes.
