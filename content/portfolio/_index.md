@@ -1,5 +1,5 @@
 ---
-title: "Portfolio"
+title: "Projects"
 description: "A chronological timeline of software projects and tools I have built."
 sort_by: "date"
 template: "portfolio.html"

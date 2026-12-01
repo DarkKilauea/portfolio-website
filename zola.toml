@@ -27,7 +27,7 @@ tagline = "Software Developer"
 
 nav = [
   { name = "About", path = "/" },
-  { name = "Portfolio", path = "/portfolio/" },
+  { name = "Projects", path = "/portfolio/" },
   { name = "Blog", path = "/blog/" },
 ]
 
